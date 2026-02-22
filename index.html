@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Backup | Dashboard</title>
+    <link rel="icon" href="img/Screenshot 2026-02-05 101315.png">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-700: #334155;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%), 
+                              radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.05) 0px, transparent 50%);
+            margin: 0;
+            color: var(--slate-700);
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .brand-container { display: flex; align-items: center; gap: 12px; }
+        #displayLogo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: var(--shadow); }
+        #displayNombre { font-size: 1.25rem; font-weight: 800; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+
+        .container { max-width: 1300px; margin: 2rem auto; padding: 0 1.5rem; }
+
+        /* --- LAYOUT --- */
+        .grid-layout { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; }
+
+        /* --- CARDS & PANELS --- */
+        .card { 
+            background: white; 
+            padding: 1.5rem; 
+            border-radius: 16px; 
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+        }
+        
+        h3 { font-size: 1.1rem; font-weight: 700; margin-top: 0; display: flex; align-items: center; gap: 8px; color: var(--dark); }
+
+        /* --- METRICS --- */
+        .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .metric-card { 
+            padding: 1.5rem; 
+            border-radius: 20px; 
+            color: white; 
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.3);
+        }
+        .m-1 { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+        .m-2 { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .m-3 { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        
+        .metric-card h4 { margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+        .metric-card p { margin: 8px 0 0 0; font-size: 2rem; font-weight: 800; }
+
+        /* --- FORMS --- */
+        label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase; }
+        input { 
+            width: 100%; padding: 0.75rem; margin-bottom: 1.25rem; 
+            border: 1.5px solid var(--slate-200); border-radius: 10px; 
+            box-sizing: border-box; transition: 0.2s; font-family: inherit;
+        }
+        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+
+        /* --- BUTTONS --- */
+        .btn { 
+            width: 100%; padding: 0.8rem; border: none; border-radius: 10px; 
+            font-weight: 700; cursor: pointer; transition: 0.3s; 
+            display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline { background: white; border: 1px solid var(--slate-200); color: var(--slate-700); }
+        .btn-outline:hover { background: var(--slate-100); border-color: var(--slate-400); }
+        
+        .btn-sm { padding: 6px 12px; font-size: 0.75rem; width: auto; border-radius: 6px; }
+
+        /* --- TABLE --- */
+        .table-container { border-radius: 12px; overflow: hidden; border: 1px solid var(--slate-200); }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #fcfcfd; text-align: left; padding: 16px; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; border-bottom: 1px solid var(--slate-200); }
+        td { padding: 16px; border-bottom: 1px solid var(--slate-100); font-size: 0.95rem; }
+        tr:hover { background-color: #f8fafc; }
+        .img-table { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--slate-200); }
+        
+        .badge { background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .grid-layout { grid-template-columns: 1fr; }
+            .metrics { grid-template-columns: 1fr; }
+        }
+
+        @media print { .no-print { display: none; } body { background: white; } .container { margin: 0; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-container">
+        <img id="displayLogo" src="https://via.placeholder.com/50" alt="Logo" style="display: none;">
+        <h1 id="displayNombre">Mi Negocio</h1>
+    </div>
+    <div class="no-print" style="display: flex; gap: 12px;">
+        <button class="btn btn-outline" onclick="exportarDatos()">📦 Respaldo JSON</button>
+        <button class="btn btn-primary" onclick="window.print()" style="width: auto; padding: 0.8rem 1.5rem;">🖨️ Imprimir Reporte</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="grid-layout">
+        
+        <aside class="no-print">
+            <div class="card" style="border: 2px dashed var(--primary); background: rgba(99, 102, 241, 0.03); margin-bottom: 1.5rem;">
+                <h3>📂 Importar Datos</h3>
+                <input type="file" id="importFile" accept=".json" onchange="importarDatos(event)" style="margin-bottom: 5px;">
+                <p style="font-size: 0.7rem; color: var(--slate-400); margin: 0;">Sube tu archivo .json para restaurar el inventario.</p>
+            </div>
+
+            <div class="card">
+                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-100);">
+                    <h3>⚙️ Configuración</h3>
+                    <label>Nombre de Empresa</label>
+                    <input type="text" id="confNombre" placeholder="Nombre comercial" oninput="actualizarBranding()">
+                    <label>Logo Principal</label>
+                    <input type="file" id="confLogo" accept="image/*" onchange="actualizarBranding()">
+                </div>
+
+                <h3>✨ Nuevo Producto</h3>
+                <label>Nombre del Producto</label>
+                <input type="text" id="prodNombre" placeholder="Ej. Laptop Pro">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Precio</label>
+                        <input type="number" id="prodPrecio" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label>Stock</label>
+                        <input type="number" id="prodCantidad" placeholder="0">
+                    </div>
+                </div>
+                
+                <label>Imagen del Producto</label>
+                <input type="file" id="prodFoto" accept="image/*">
+                
+                <button class="btn btn-primary" onclick="agregarProducto()">+ Agregar al Inventario</button>
+            </div>
+        </aside>
+
+        <main>
+            <div class="metrics">
+                <div class="metric-card m-1">
+                    <h4>Stock Total</h4>
+                    <p id="statUnidades">0</p>
+                </div>
+                <div class="metric-card m-2">
+                    <h4>Valor Capital</h4>
+                    <p>$<span id="statDinero">0.00</span></p>
+                </div>
+                <div class="metric-card m-3">
+                    <h4>Variedad</h4>
+                    <p id="statVariedad">0</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin:0">📦 Inventario de Productos</h3>
+                    <input type="text" id="buscador" style="width: 250px; margin-bottom:0;" placeholder="🔍 Buscar producto..." onkeyup="renderizarTabla()">
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Total</th>
+                                <th class="no-print">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    let productos = JSON.parse(localStorage.getItem('db_productos')) || [];
+    let config = JSON.parse(localStorage.getItem('db_config')) || { nombre: "Mi Negocio", logo: "" };
+
+    // --- FUNCIONES DE ARCHIVOS ---
+    function exportarDatos() {
+        const dataStr = JSON.stringify({ productos, config });
+        const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+        const linkElement = document.createElement('a');
+        linkElement.setAttribute('href', dataUri);
+        linkElement.setAttribute('download', `respaldo_${new Date().toISOString().slice(0,10)}.json`);
+        linkElement.click();
+    }
+
+    function importarDatos(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const contenido = JSON.parse(e.target.result);
+                productos = contenido.productos || [];
+                config = contenido.config || config;
+                localStorage.setItem('db_productos', JSON.stringify(productos));
+                localStorage.setItem('db_config', JSON.stringify(config));
+                location.reload();
+            } catch (err) { alert("Archivo no válido"); }
+        };
+        reader.readAsText(file);
+    }
+
+    // --- BRANDING ---
+    function actualizarBranding() {
+        const nombreInput = document.getElementById('confNombre').value;
+        const logoInput = document.getElementById('confLogo').files[0];
+        if(nombreInput) config.nombre = nombreInput;
+        if(logoInput) {
+            const reader = new FileReader();
+            reader.onload = (e) => { config.logo = e.target.result; aplicarCambiosBranding(); };
+            reader.readAsDataURL(logoInput);
+        } else { aplicarCambiosBranding(); }
+    }
+
+    function aplicarCambiosBranding() {
+        document.getElementById('displayNombre').innerText = config.nombre;
+        const logoImg = document.getElementById('displayLogo');
+        if(config.logo) { logoImg.src = config.logo; logoImg.style.display = 'block'; }
+        localStorage.setItem('db_config', JSON.stringify(config));
+    }
+
+    // --- PRODUCTOS ---
+    async function agregarProducto() {
+        const nombre = document.getElementById('prodNombre').value;
+        const precio = parseFloat(document.getElementById('prodPrecio').value);
+        const cantidad = parseInt(document.getElementById('prodCantidad').value);
+        const fotoFile = document.getElementById('prodFoto').files[0];
+
+        if(!nombre || isNaN(precio)) return alert("Nombre y precio son obligatorios");
+
+        let fotoBase64 = 'https://via.placeholder.com/80?text=Sin+Foto';
+        if(fotoFile) {
+            fotoBase64 = await new Promise(r => {
+                const reader = new FileReader();
+                reader.onload = (e) => r(e.target.result);
+                reader.readAsDataURL(fotoFile);
+            });
+        }
+
+        productos.push({ id: Date.now(), nombre, precio, cantidad: cantidad || 0, foto: fotoBase64 });
+        guardarYRenderizar();
+        limpiarForm();
+    }
+
+    function eliminarProducto(id) {
+        if(confirm("¿Seguro que deseas eliminar este producto?")) {
+            productos = productos.filter(p => p.id !== id);
+            guardarYRenderizar();
+        }
+    }
+
+    function guardarYRenderizar() {
+        localStorage.setItem('db_productos', JSON.stringify(productos));
+        renderizarTabla();
+    }
+
+    function renderizarTabla() {
+        const cuerpo = document.getElementById('cuerpoTabla');
+        const busqueda = document.getElementById('buscador').value.toLowerCase();
+        cuerpo.innerHTML = '';
+        
+        let totalDinero = 0;
+        let totalUnidades = 0;
+
+        productos.filter(p => p.nombre.toLowerCase().includes(busqueda)).forEach(p => {
+            const subtotal = p.precio * p.cantidad;
+            totalDinero += subtotal;
+            totalUnidades += p.cantidad;
+            cuerpo.innerHTML += `
+                <tr>
+                    <td><img src="${p.foto}" class="img-table"></td>
+                    <td><strong>${p.nombre}</strong></td>
+                    <td><span class="badge">$${p.precio.toFixed(2)}</span></td>
+                    <td>${p.cantidad}</td>
+                    <td><strong>$${subtotal.toLocaleString()}</strong></td>
+                    <td class="no-print">
+                        <button class="btn btn-sm btn-outline" style="color:var(--accent)" onclick="eliminarProducto(${p.id})">🗑️</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('statUnidades').innerText = totalUnidades;
+        document.getElementById('statDinero').innerText = totalDinero.toLocaleString();
+        document.getElementById('statVariedad').innerText = productos.length;
+    }
+
+    function limpiarForm() {
+        document.getElementById('prodNombre').value = '';
+        document.getElementById('prodPrecio').value = '';
+        document.getElementById('prodCantidad').value = '';
+        document.getElementById('prodFoto').value = '';
+    }
+
+    // Init
+    aplicarCambiosBranding();
+    document.getElementById('confNombre').value = config.nombre;
+    renderizarTabla();
+</script>
+
+</body>
+</html>
