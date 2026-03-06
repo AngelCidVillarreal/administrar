@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>  
+<head>   
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pro Backup | Dashboard</title>
@@ -17,19 +17,42 @@
             --slate-200: #e2e8f0;
             --slate-400: #94a3b8;
             --slate-700: #334155;
-            --glass: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.9);
             --shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #f8fafc;
-            background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%), 
-                              radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.05) 0px, transparent 50%);
+            background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%), 
+                              radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.08) 0px, transparent 50%);
             margin: 0;
             color: var(--slate-700);
             min-height: 100vh;
+            overflow-x: hidden;
         }
+
+        /* --- ANIMACIONES GENERALES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseSoft {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-entry {
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
 
         /* --- HEADER --- */
         header {
@@ -43,10 +66,13 @@
             top: 0;
             z-index: 100;
             border-bottom: 1px solid var(--slate-200);
+            transition: all 0.3s ease;
         }
 
         .brand-container { display: flex; align-items: center; gap: 12px; }
-        #displayLogo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: var(--shadow); }
+        #displayLogo { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; box-shadow: var(--shadow); transition: transform 0.3s; }
+        .brand-container:hover #displayLogo { transform: rotate(10deg); }
+        
         #displayNombre { font-size: 1.25rem; font-weight: 800; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
 
         .container { max-width: 1300px; margin: 2rem auto; padding: 0 1.5rem; }
@@ -58,10 +84,17 @@
         .card { 
             background: white; 
             padding: 1.5rem; 
-            border-radius: 16px; 
+            border-radius: 20px; 
             border: 1px solid var(--slate-200);
             box-shadow: var(--shadow);
-            transition: transform 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        /* Efecto Hover en Cards */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--primary);
         }
         
         h3 { font-size: 1.1rem; font-weight: 700; margin-top: 0; display: flex; align-items: center; gap: 8px; color: var(--dark); }
@@ -75,7 +108,10 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.3);
+            transition: transform 0.3s ease;
         }
+        .metric-card:hover { transform: scale(1.03); }
+        
         .m-1 { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
         .m-2 { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
         .m-3 { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
@@ -87,33 +123,53 @@
         label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 700; color: var(--slate-400); text-transform: uppercase; }
         input { 
             width: 100%; padding: 0.75rem; margin-bottom: 1.25rem; 
-            border: 1.5px solid var(--slate-200); border-radius: 10px; 
-            box-sizing: border-box; transition: 0.2s; font-family: inherit;
+            border: 1.5px solid var(--slate-200); border-radius: 12px; 
+            box-sizing: border-box; transition: all 0.3s; font-family: inherit;
         }
-        input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+        input:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15); 
+            transform: translateY(-2px);
+        }
 
         /* --- BUTTONS --- */
         .btn { 
-            width: 100%; padding: 0.8rem; border: none; border-radius: 10px; 
-            font-weight: 700; cursor: pointer; transition: 0.3s; 
+            width: 100%; padding: 0.8rem; border: none; border-radius: 12px; 
+            font-weight: 700; cursor: pointer; transition: all 0.3s; 
             display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
+            text-decoration: none;
+            position: relative; overflow: hidden;
         }
         .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4); }
+        .btn-primary:active { transform: translateY(0); }
+
         .btn-outline { background: white; border: 1px solid var(--slate-200); color: var(--slate-700); }
-        .btn-outline:hover { background: var(--slate-100); border-color: var(--slate-400); }
+        .btn-outline:hover { background: var(--slate-100); border-color: var(--slate-400); transform: translateY(-2px); }
         
-        .btn-sm { padding: 6px 12px; font-size: 0.75rem; width: auto; border-radius: 6px; }
+        .btn-sm { padding: 6px 12px; font-size: 0.75rem; width: auto; border-radius: 8px; }
 
         /* --- TABLE --- */
-        .table-container { border-radius: 12px; overflow: hidden; border: 1px solid var(--slate-200); }
+        .table-container { border-radius: 16px; overflow: hidden; border: 1px solid var(--slate-200); }
         table { width: 100%; border-collapse: collapse; background: white; }
         th { background: #fcfcfd; text-align: left; padding: 16px; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; border-bottom: 1px solid var(--slate-200); }
         td { padding: 16px; border-bottom: 1px solid var(--slate-100); font-size: 0.95rem; }
-        tr:hover { background-color: #f8fafc; }
-        .img-table { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--slate-200); }
         
-        .badge { background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; }
+        /* Animación de filas */
+        tbody tr { animation: fadeInUp 0.4s ease-out forwards; opacity: 0; }
+        /* Stagger para las filas (primeras 10) */
+        tbody tr:nth-child(1) { animation-delay: 0.05s; }
+        tbody tr:nth-child(2) { animation-delay: 0.1s; }
+        tbody tr:nth-child(3) { animation-delay: 0.15s; }
+        tbody tr:nth-child(4) { animation-delay: 0.2s; }
+        tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+        tr:hover { background-color: #f8fafc; transform: scale(1.005); transition: 0.2s; }
+        .img-table { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--slate-200); transition: 0.3s; }
+        tr:hover .img-table { transform: scale(1.1); }
+        
+        .badge { background: #f1f5f9; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; color: var(--primary-dark); }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
@@ -121,17 +177,19 @@
             .metrics { grid-template-columns: 1fr; }
         }
 
-        @media print { .no-print { display: none; } body { background: white; } .container { margin: 0; } }
+        @media print { .no-print { display: none; } body { background: white; } .container { margin: 0; } .card { box-shadow: none; border: 1px solid #ddd; } }
     </style>
 </head>
 <body>
 
-<header>
+<header class="animate-entry">
     <div class="brand-container">
         <img id="displayLogo" src="https://via.placeholder.com/50" alt="Logo" style="display: none;">
         <h1 id="displayNombre">Mi Negocio</h1>
     </div>
     <div class="no-print" style="display: flex; gap: 12px;">
+        <a href="info.html" class="btn btn-outline" style="width: auto;">Información ℹ️</a>
+        
         <button class="btn btn-outline" onclick="exportarDatos()">📦 Respaldo JSON</button>
         <button class="btn btn-primary" onclick="window.print()" style="width: auto; padding: 0.8rem 1.5rem;">🖨️ Imprimir Reporte</button>
     </div>
@@ -140,7 +198,7 @@
 <div class="container">
     <div class="grid-layout">
         
-        <aside class="no-print">
+        <aside class="no-print animate-entry delay-1">
             <div class="card" style="border: 2px dashed var(--primary); background: rgba(99, 102, 241, 0.03); margin-bottom: 1.5rem;">
                 <h3>📂 Importar Datos</h3>
                 <input type="file" id="importFile" accept=".json" onchange="importarDatos(event)" style="margin-bottom: 5px;">
@@ -179,7 +237,7 @@
         </aside>
 
         <main>
-            <div class="metrics">
+            <div class="metrics animate-entry delay-2">
                 <div class="metric-card m-1">
                     <h4>Stock Total</h4>
                     <p id="statUnidades">0</p>
@@ -194,7 +252,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card animate-entry delay-3">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                     <h3 style="margin:0">📦 Inventario de Productos</h3>
                     <input type="text" id="buscador" style="width: 250px; margin-bottom:0;" placeholder="🔍 Buscar producto..." onkeyup="renderizarTabla()">
@@ -288,6 +346,7 @@
             });
         }
 
+        // Agregamos el producto
         productos.push({ id: Date.now(), nombre, precio, cantidad: cantidad || 0, foto: fotoBase64 });
         guardarYRenderizar();
         limpiarForm();
@@ -295,8 +354,19 @@
 
     function eliminarProducto(id) {
         if(confirm("¿Seguro que deseas eliminar este producto?")) {
-            productos = productos.filter(p => p.id !== id);
-            guardarYRenderizar();
+            const fila = document.getElementById(`fila-${id}`);
+            if(fila) {
+                // Animación de salida antes de borrar
+                fila.style.transform = 'translateX(50px)';
+                fila.style.opacity = '0';
+                setTimeout(() => {
+                    productos = productos.filter(p => p.id !== id);
+                    guardarYRenderizar();
+                }, 300);
+            } else {
+                productos = productos.filter(p => p.id !== id);
+                guardarYRenderizar();
+            }
         }
     }
 
@@ -313,12 +383,19 @@
         let totalDinero = 0;
         let totalUnidades = 0;
 
-        productos.filter(p => p.nombre.toLowerCase().includes(busqueda)).forEach(p => {
+        // Filtramos y recorremos
+        const productosFiltrados = productos.filter(p => p.nombre.toLowerCase().includes(busqueda));
+
+        productosFiltrados.forEach((p, index) => {
             const subtotal = p.precio * p.cantidad;
             totalDinero += subtotal;
             totalUnidades += p.cantidad;
+            
+            // Calculamos un delay dinámico para que aparezcan en cascada
+            const delayAnimacion = index * 0.05; 
+
             cuerpo.innerHTML += `
-                <tr>
+                <tr id="fila-${p.id}" style="animation-delay: ${delayAnimacion}s">
                     <td><img src="${p.foto}" class="img-table"></td>
                     <td><strong>${p.nombre}</strong></td>
                     <td><span class="badge">$${p.precio.toFixed(2)}</span></td>
@@ -331,6 +408,7 @@
             `;
         });
 
+        // Actualizar métricas con animación de conteo simple (re-render)
         document.getElementById('statUnidades').innerText = totalUnidades;
         document.getElementById('statDinero').innerText = totalDinero.toLocaleString();
         document.getElementById('statVariedad').innerText = productos.length;
@@ -347,7 +425,6 @@
     aplicarCambiosBranding();
     document.getElementById('confNombre').value = config.nombre;
     renderizarTabla();
-    // --- FIN DEL SCRIPT ---
 </script>
 
 </body>

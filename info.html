@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Backup | Información del Proyecto</title>
+    <link rel="icon" href="img/Screenshot 2026-02-05 101315.png">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-400: #94a3b8;
+            --slate-700: #334155;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%), 
+                              radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.1) 0px, transparent 50%);
+            margin: 0;
+            color: var(--slate-700);
+            min-height: 100vh;
+            overflow-x: hidden; /* Evita scroll horizontal por animaciones */
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-entry {
+            opacity: 0; /* Comienza invisible */
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Retrasos para efecto cascada */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--slate-200);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .brand-container { display: flex; align-items: center; gap: 12px; }
+        .brand-icon { font-size: 1.8rem; animation: float 3s ease-in-out infinite; }
+        .brand-title { font-size: 1.25rem; font-weight: 800; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; padding-bottom: 4rem; }
+
+        /* --- CARDS & SECTIONS --- */
+        .card { 
+            background: white; 
+            padding: 2rem; 
+            border-radius: 20px; 
+            border: 1px solid white;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Efecto Hover en Tarjetas */
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            border-color: var(--slate-200);
+        }
+        
+        h2 { color: var(--dark); border-bottom: 2px solid var(--slate-100); padding-bottom: 15px; margin-top: 0; font-size: 1.5rem; letter-spacing: -0.5px; }
+        h3 { color: var(--primary); font-size: 1.2rem; margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        p { line-height: 1.7; color: var(--slate-700); }
+        
+        /* --- LISTAS LIMPIAS (SIN VIÑETAS CLÁSICAS) --- */
+        ul { list-style-type: none; padding-left: 0; }
+        li { 
+            margin-bottom: 10px; 
+            padding: 8px 12px;
+            background: rgba(241, 245, 249, 0.5);
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        li:hover {
+            background: white;
+            border-left-color: var(--accent);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transform: translateX(5px);
+        }
+
+        /* --- GRID SYSTEMS --- */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+        .info-box { 
+            background: var(--slate-100); 
+            padding: 1.5rem; 
+            border-radius: 16px; 
+            transition: 0.3s;
+        }
+        .info-box:hover { background: white; box-shadow: var(--shadow); }
+        .info-box h4 { margin-top: 0; color: var(--dark); font-size: 1.1rem; }
+
+        /* EQUIPO */
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1rem; }
+        .team-member { text-align: center; padding: 10px; background: white; border-radius: 12px; border: 1px solid var(--slate-200); font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+
+        /* FODA COLORS */
+        .foda-box { 
+            padding: 1.2rem; 
+            border-radius: 16px; 
+            color: white; 
+            margin-bottom: 1rem; 
+            position: relative; 
+            overflow: hidden;
+        }
+        .foda-box strong { font-size: 1.1rem; display: block; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .foda-box ul li { background: rgba(255,255,255,0.2); color: white; border: none; }
+        .foda-box ul li:hover { background: rgba(255,255,255,0.3); transform: translateX(3px); }
+
+        .f-fortaleza { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .f-oportunidad { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+        .f-debilidad { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .f-amenaza { background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%); }
+
+        /* --- BUTTONS --- */
+        .btn { 
+            padding: 0.8rem 1.5rem; border: none; border-radius: 12px; 
+            font-weight: 700; cursor: pointer; transition: 0.3s; 
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(99, 102, 241, 0.5); }
+
+        @media (max-width: 768px) { 
+            .grid-2 { grid-template-columns: 1fr; } 
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-container">
+        <span class="brand-icon">📁</span>
+        <h1 class="brand-title">Acerca del Proyecto</h1>
+    </div>
+    <div>
+        <a href="index.html" class="btn btn-primary">⬅ Volver al Dashboard</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="card animate-entry delay-1">
+        <h2>🚀 Tech-Nova: Optimización de Inventarios</h2>
+        <p>Software enfocado en optimizar la gestión de inventarios para pequeños negocios. Permite controlar el stock y tomar mejores decisiones mediante tecnología accesible, evitando desabastos o excesos innecesarios.</p>
+        
+        <div class="info-box" style="margin-top: 1rem; border-left: 4px solid var(--dark);">
+            <h4>👥 Equipo de Desarrollo</h4>
+            <div class="team-grid">
+                <div class="team-member">Angel Emilio<br>Cid Villarreal</div>
+                <div class="team-member">Galileo<br>San Miguel Cardona</div>
+                <div class="team-member">Mauricio<br>Campos Orozco</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="card animate-entry delay-2">
+            <h3>🎯 Objetivo y Propósito</h3>
+            <p>Facilitar la administración para evitar pérdidas.</p>
+            <ul>
+                <li>📊 Controlar el stock de productos en tiempo real.</li>
+                <li>📉 Generar reportes para decisiones basadas en datos.</li>
+                <li>🧮 Automatizar cálculos del modelo EOQ.</li>
+            </ul>
+        </div>
+        <div class="card animate-entry delay-2">
+            <h3>🤝 Nuestros Clientes</h3>
+            <p>Diseñado específicamente para:</p>
+            <ul>
+                <li>🏪 <strong>Minoristas locales:</strong> Abarrotes, boutiques, ferreterías.</li>
+                <li>💻 <strong>E-commerce:</strong> Vendedores de Shopify o Mercado Libre.</li>
+                <li>🏭 <strong>Pequeños distribuidores</strong> y talleres de manufactura.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card animate-entry delay-3">
+        <h2>⚙️ Método de Funcionamiento</h2>
+        <div class="grid-4">
+            <div class="info-box" style="text-align: center;">
+                <div style="font-size: 2rem;">☁️</div>
+                <strong>En la Nube</strong>
+                <p style="font-size:0.85rem; margin-bottom:0;">Acceso 24/7 desde cualquier dispositivo.</p>
+            </div>
+            <div class="info-box" style="text-align: center;">
+                <div style="font-size: 2rem;">🔔</div>
+                <strong>Alertas</strong>
+                <p style="font-size:0.85rem; margin-bottom:0;">Notificaciones de reabastecimiento.</p>
+            </div>
+            <div class="info-box" style="text-align: center;">
+                <div style="font-size: 2rem;">📲</div>
+                <strong>Escaneo</strong>
+                <p style="font-size:0.85rem; margin-bottom:0;">Uso de códigos de barras ágil.</p>
+            </div>
+            <div class="info-box" style="text-align: center;">
+                <div style="font-size: 2rem;">📊</div>
+                <strong>Reportes</strong>
+                <p style="font-size:0.85rem; margin-bottom:0;">Gráficas visuales de ventas vs stock.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card animate-entry delay-4">
+        <h2>📈 Análisis FODA</h2>
+        <div class="grid-2">
+            <div>
+                <div class="foda-box f-fortaleza">
+                    <strong>Fortalezas</strong>
+                    <ul>
+                        <li>Optimiza costos de inventario de forma inmediata</li>
+                        <li>Automatiza cálculos matemáticos complejos (EOQ)</li>
+                    </ul>
+                </div>
+                <div class="foda-box f-oportunidad">
+                    <strong>Oportunidades</strong>
+                    <ul>
+                        <li>Crecimiento tecnológico masivo en PyMEs</li>
+                        <li>Aplicable a múltiples sectores comerciales</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="foda-box f-debilidad">
+                    <strong>Debilidades</strong>
+                    <ul>
+                        <li>Dependencia de la entrada correcta de datos</li>
+                        <li>Requiere breve capacitación inicial</li>
+                    </ul>
+                </div>
+                <div class="foda-box f-amenaza">
+                    <strong>Amenazas</strong>
+                    <ul>
+                        <li>Competencia con softwares establecidos</li>
+                        <li>Resistencia natural al cambio tecnológico</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card animate-entry delay-5">
+        <h2>🚀 Estrategia y Objetivos</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Estrategia</h3>
+                <p>Buscamos diferenciarnos mediante una <strong>interfaz sencilla</strong> y cálculos precisos (Liderazgo en Costos y Diferenciación).</p>
+            </div>
+            <div>
+                 <h3>Objetivos Corto Plazo</h3>
+                 <ul>
+                    <li>🛠 Diseñar prototipos simples y fáciles de usar.</li>
+                    <li>💻 Programar el algoritmo de optimización.</li>
+                    <li>🧪 Realizar pruebas con 10-15 pequeños negocios.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer class="animate-entry delay-5" style="text-align: center; padding: 2rem; color: var(--slate-400); font-size: 0.9rem;">
+        &copy; 2026 Tech-Nova 
+        </footer>
+
+</div>
+
+</body>
+</html>     
